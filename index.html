@@ -3,28 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pi Strides - Official Fix</title>
-    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <title>Pi Strides Official</title>
+    <link rel="icon" href="data:,">
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-50 flex flex-col items-center justify-center min-h-screen p-4">
-    <div class="max-w-md w-full p-6 bg-white rounded-2xl shadow-xl text-center border-t-8 border-purple-600">
-        <h1 class="text-3xl font-extrabold text-gray-800 mb-2">Pi Strides</h1>
-        <p class="text-purple-600 font-semibold mb-8">AI-Powered Life Growth Platform</p>
-        
-        <button id="startBtn" class="w-full bg-purple-600 text-white py-4 rounded-xl font-bold text-lg mb-4 hover:bg-purple-700 transition">
-            Start Your Journey →
-        </button>
-        
-        <button id="payBtn" class="w-full bg-gray-100 text-purple-700 py-4 rounded-xl font-bold text-lg hover:bg-gray-200 transition">
-            Pay with Pi
-        </button>
-    </div>
-
     <script>
-        // Linking the logic we tested in Console
-        document.getElementById('startBtn').onclick = () => alert('SYSTEM: Journey Module Activated.');
-        document.getElementById('payBtn').onclick = () => alert('SYSTEM: Pi Payment Bridge Initialized.');
+        tailwind.config = {
+            theme: { extend: { colors: { sky: '#0ea5e9', stone: '#78716c' } } }
+        }
     </script>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center border-t-8 border-purple-600">
+        <h1 class="text-4xl font-black text-slate-800 mb-2">Pi Strides</h1>
+        <p class="text-purple-600 font-bold mb-8 italic">Life Growth Platform</p>
+        <div class="space-y-4">
+            <button onclick="alert('SYSTEM: Journey Module Activated.')" 
+                class="w-full bg-purple-600 text-white font-bold py-4 rounded-2xl border-4 border-[#22c55e]">
+                Start Your Journey
+            </button>
+            <button onclick="alert('SYSTEM: Pi Payment Bridge Initialized.')" 
+                class="w-full bg-slate-100 text-purple-700 font-bold py-4 rounded-2xl border-4 border-[#a855f7]">
+                Pay with Pi
+            </button>
+        </div>
+    </div>
 </body>
 </html>
