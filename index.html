@@ -3,53 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strides For Pi</title>
+    <title>Strides For Pi App</title>
     <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        const Pi = window.Pi;
-        Pi.init({ version: "2.0" });
-
-        // Step 1: Put your API Key here
-        const API_KEY = 'caeurx028fykgparrzkqw7rq2wqlhu4cvvqqq5uhdxbctcxli9zaenbbirdje3cd'; 
-
-        async function handleLogin() {
-            alert('Action: Login sequence started...'); // Confirms button is NOT frozen
-            try {
-                const scopes = ['payments', 'username'];
-                const auth = await Pi.authenticate(scopes, onIncompletePaymentFound);
-                alert('Success: Hello ' + auth.user.username);
-            } catch (err) {
-                alert('Error: ' + err.message);
-            }
-        }
-
-        function startPayment() {
-            alert('Action: Opening Pi Wallet for payment...');
-            // Payment logic goes here
-        }
-
-        function onIncompletePaymentFound(payment) { console.log(payment); }
-    </script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f8f9fa; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; width: 85%; max-width: 400px; }
+        h1 { color: #8a2be2; font-style: italic; margin-bottom: 5px; font-size: 2em; }
+        p { color: #666; font-size: 0.9em; margin-bottom: 30px; letter-spacing: 1px; }
+        button { width: 100%; padding: 16px; margin: 12px 0; border: none; border-radius: 15px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: all 0.3s ease; }
+        .btn-login { background-color: #8a2be2; color: white; box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3); }
+        .btn-pay { background-color: white; color: #8a2be2; border: 2px solid #8a2be2; }
+        #user-info { margin-top: 25px; font-weight: 600; color: #2ecc71; font-size: 1.2em; }
+        .footer-text { font-size: 0.75em; margin-top: 25px; color: #aaa; }
+    </style>
 </head>
-<body class="bg-slate-50 flex items-center justify-center min-h-screen">
-    <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl text-center max-w-sm w-full border-b-8 border-purple-600">
-        <h1 class="text-3xl font-black mb-1 text-purple-700 italic">Strides For Pi</h1>
-        <p class="text-gray-400 text-[10px] uppercase tracking-widest mb-8">Platform Interface</p>
-        
-        <div class="flex flex-col gap-4">
-            <button onclick="handleLogin()" class="w-full bg-purple-600 text-white py-4 rounded-2xl font-bold shadow-lg active:scale-95 transition-all">
-                Login with Pi
-            </button>
-            
-            <button onclick="startPayment()" class="w-full bg-white border-2 border-purple-600 text-purple-600 py-4 rounded-2xl font-bold active:scale-95 transition-all">
-                Pay with Pi
-            </button>
-        </div>
+<body>
 
-        <p class="mt-8 text-[10px] text-gray-400">
-            Secure third-party connection via Pi SDK 2026.
-        </p>
-    </div>
+<div class="card">
+    <h1>Strides For Pi</h1>
+    <p>PLATFORM INTERFACE</p>
+
+    <button class="btn-login" onclick="login()">Login with Pi</button>
+    <button class="btn-pay">Pay with Pi</button>
+
+    <div id="user-info"></div>
+    
+    <p class="footer-text">Secure third-party connection via Pi SDK 2026.</p>
+</div>
+
+<script>
+    // Initialize Pi App
+    const Pi = window.Pi;
+    Pi.init({ version: "2.0", sandbox: true });
+
+    async function login() {
+        const display = document.getElementById('user-info');
+        try {
+            console.log("Login sequence started...");
+            
+            const scopes = ['username'];
+            const auth = await Pi.authenticate(scopes, (onIncompletePaymentFound) => {
+                console.log("Incomplete payment check...");
+            });
+            
+            // Success handler
+            display.style.color = "#2ecc71";
+            display.innerText = "Welcome: " + auth.user.username;
+            alert("Success! Logged in as " + auth.user.username);
+            
+        } catch (err) {
+            // Error handler
+            display.style.color = "#e74c3c";
+            display.innerText = "Login Failed";
+            alert("Error: " + err.message);
+        }
+    }
+</script>
+
 </body>
 </html>
