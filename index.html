@@ -3,116 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pi Strides - Growth Platform</title>
+    <title>Pi Strides - Full Platform</title>
     <script src="https://sdk.minepi.com/pi-sdk.js"></script>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #fdfbff; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .secure-container { width: 100%; max-width: 450px; background: white; min-height: 100vh; display: flex; flex-direction: column; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
+        body { font-family: 'Segoe UI', sans-serif; background: #fdfbff; margin: 0; padding: 0; }
+        .secure-container { max-width: 450px; margin: auto; min-height: 100vh; background: white; display: flex; flex-direction: column; }
         
-        /* Login Screen - Secure Gate */
-        #login-screen { flex: 1; display: flex; justify-content: center; align-items: center; text-align: center; padding: 20px; }
-        .login-content h1 { color: #8a2be2; font-style: italic; font-size: 2.5em; margin-bottom: 10px; }
-        .login-content p { color: #666; margin-bottom: 30px; font-weight: 500; }
-        .btn-unlock { background: #8a2be2; color: white; padding: 18px 45px; border: none; border-radius: 15px; font-weight: bold; cursor: pointer; font-size: 1.1em; transition: 0.3s; box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3); }
+        /* Screens Management */
+        #login-screen, #main-app, .sub-page { display: none; }
+        #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; text-align: center; }
         
-        /* Main Application - Your Features */
-        #main-app { display: none; flex: 1; flex-direction: column; }
         .app-header { background: #8a2be2; color: white; padding: 40px 20px; text-align: center; border-radius: 0 0 30px 30px; }
         .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 25px; }
         .card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; cursor: pointer; border: 1px solid #f0eaff; transition: 0.3s; }
         .card:hover { border-color: #8a2be2; transform: translateY(-3px); }
-        .card span { font-size: 2em; display: block; margin-bottom: 10px; }
         
-        .btn-pay { background: white; color: #8a2be2; border: 2px solid #8a2be2; padding: 15px; border-radius: 15px; width: 85%; margin: 20px auto; font-weight: bold; cursor: pointer; display: block; }
+        /* Sub-pages Styling */
+        .sub-page { padding: 25px; }
+        .sub-page h2 { color: #8a2be2; border-bottom: 2px solid #f0eaff; padding-bottom: 10px; }
+        .back-btn { background: #eee; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-bottom: 20px; }
         
-        #user-info { color: #2ecc71; font-weight: bold; margin-bottom: 10px; font-size: 1.1em; }
-        .footer-secure { text-align: center; color: #ccc; font-size: 0.75em; padding: 20px; letter-spacing: 1px; margin-top: auto; }
+        .btn-unlock { background: #8a2be2; color: white; padding: 18px 45px; border: none; border-radius: 15px; font-weight: bold; cursor: pointer; }
+        #user-info { color: #2ecc71; font-weight: bold; margin-bottom: 10px; }
+        .footer-secure { text-align: center; color: #ccc; font-size: 0.7em; padding: 20px; margin-top: auto; }
     </style>
 </head>
 <body>
 
 <div class="secure-container">
     <div id="login-screen">
-        <div class="login-content">
-            <h1>Pi Strides</h1>
-            <p>AI-Powered Life Growth Platform</p>
-            <button class="btn-unlock" onclick="handleLogin()">Unlock Platform</button>
-            <div style="margin-top: 30px; color: #eee; font-size: 0.7em;">SECURE CONNECTION</div>
-        </div>
+        <h1 style="color: #8a2be2;">Pi Strides</h1>
+        <p>AI-Powered Life Growth Platform</p>
+        <button class="btn-unlock" onclick="handleLogin()">Unlock Platform</button>
     </div>
 
     <div id="main-app">
         <div class="app-header">
             <div id="user-info"></div>
-            <h2 style="margin:0;">Build Your Future</h2>
-            <p style="font-size: 0.85em; opacity: 0.9;">Parenting • Careers • Freelance</p>
+            <h2>Build Your Future</h2>
+            <p style="font-size: 0.8em; opacity: 0.9;">Choose your growth path</p>
         </div>
-
         <div class="feature-grid">
-            <div class="card" onclick="alert('Accessing AI Parenting Guide...')">
-                <span>👶</span><b>Parenting</b>
-            </div>
-            <div class="card" onclick="alert('Accessing Career Growth...')">
-                <span>💼</span><b>Careers</b>
-            </div>
-            <div class="card" onclick="alert('Opening Freelance Hub...')">
-                <span>🌐</span><b>Freelance</b>
-            </div>
-            <div class="card" onclick="alert('Starting Live Stream...')">
-                <span>🎥</span><b>Live</b>
-            </div>
+            <div class="card" onclick="showPage('parenting-page')"><span>👶</span><br><b>Parenting</b></div>
+            <div class="card" onclick="showPage('careers-page')"><span>💼</span><br><b>Careers</b></div>
+            <div class="card" onclick="showPage('freelance-page')"><span>🌐</span><br><b>Freelance</b></div>
+            <div class="card" onclick="showPage('live-page')"><span>🎥</span><br><b>Live</b></div>
         </div>
-
-        <button class="btn-pay" onclick="handlePayment()">Unlock Premium Advice (1 Pi)</button>
-        
         <div class="footer-secure">VERIFIED SECURE CONNECTION</div>
+    </div>
+
+    <div id="parenting-page" class="sub-page">
+        <button class="back-btn" onclick="showMain()">← Back</button>
+        <h2>AI Parenting Guide</h2>
+        <p>Expert AI advice for modern parents...</p>
+        <div style="background: #f9f6ff; padding: 15px; border-radius: 15px;">
+            <li>Daily growth tips</li>
+            <li>AI behavior analysis</li>
+        </div>
+    </div>
+
+    <div id="careers-page" class="sub-page">
+        <button class="back-btn" onclick="showMain()">← Back</button>
+        <h2>Career Growth</h2>
+        <p>Strategies to advance in your professional life.</p>
+    </div>
+
+    <div id="freelance-page" class="sub-page">
+        <button class="back-btn" onclick="showMain()">← Back</button>
+        <h2>Freelance Hub</h2>
+        <p>Start your global journey today.</p>
+    </div>
+
+    <div id="live-page" class="sub-page">
+        <button class="back-btn" onclick="showMain()">← Back</button>
+        <h2>Live Stream</h2>
+        <div style="width: 100%; height: 200px; background: #000; color: white; display: flex; align-items: center; justify-content: center; border-radius: 15px;">
+            Live Stream Content Here
+        </div>
     </div>
 </div>
 
 <script>
-    // Initialize Pi System
     const Pi = window.Pi;
     Pi.init({ version: "2.0", sandbox: true });
 
     async function handleLogin() {
-        console.log("Authentication initiated...");
         try {
-            // Official Authentication to protect your features
-            const auth = await Pi.authenticate(['username'], onIncompletePaymentFound);
-            
-            // On Success: Show your full original app features
+            const auth = await Pi.authenticate(['username'], (p) => {});
             document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('main-app').style.display = 'flex';
+            document.getElementById('main-app').style.display = 'block';
             document.getElementById('user-info').innerText = "Welcome, " + auth.user.username;
-            
-        } catch (e) {
-            console.error(e);
-            alert("Please open this link inside the Pi Browser to authenticate.");
-        }
+        } catch (e) { alert("Use Pi Browser"); }
     }
 
-    async function handlePayment() {
-        try {
-            await Pi.createPayment({
-                amount: 1,
-                memo: "Premium Access for Pi Strides Platform",
-                metadata: { feature_id: "premium_all" },
-            }, {
-                onReadyForServerApproval: (id) => { console.log("Payment Ready for Approval"); },
-                onReadyForServerCompletion: (id, txid) => { alert("Success! All Features Unlocked."); },
-                onCancel: (id) => { },
-                onError: (e) => { alert("Transaction error occurred."); },
-            });
-        } catch (e) {
-            alert("Payment system error.");
-        }
+    function showPage(pageId) {
+        document.getElementById('main-app').style.display = 'none';
+        document.querySelectorAll('.sub-page').forEach(p => p.style.display = 'none');
+        document.getElementById(pageId).style.display = 'block';
     }
 
-    // Handle incomplete payments in the background
-    function onIncompletePaymentFound(payment) {
-        console.log("Security background sync active...");
+    function showMain() {
+        document.querySelectorAll('.sub-page').forEach(p => p.style.display = 'none');
+        document.getElementById('main-app').style.display = 'block';
     }
 </script>
-
 </body>
 </html>
