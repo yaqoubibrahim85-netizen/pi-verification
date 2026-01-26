@@ -3,47 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strides For Pi - Official</title>
+    <title>Strides For Pi</title>
     <script src="https://sdk.minepi.com/pi-sdk.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         const Pi = window.Pi;
         Pi.init({ version: "2.0" });
+
         const API_KEY = 'caeurx028fykgparrzkqw7rq2wqlhu4cvvqqq5uhdxbctcxli9zaenbbirdje3cd'; 
 
         async function handleLogin() {
+            console.log("Login attempt started...");
             try {
                 const scopes = ['payments', 'username'];
                 const auth = await Pi.authenticate(scopes, onIncompletePaymentFound);
-                alert('Welcome ' + auth.user.username + ' to Strides For Pi!');
+                alert('Success: ' + auth.user.username);
             } catch (err) {
-                alert('Auth Error: Please check your API Key or open in Pi Browser');
+                alert('Error: ' + err.message);
             }
         }
 
-        function onIncompletePaymentFound(payment) {
-            console.log("Incomplete payment found", payment);
-        }
-
-        function startPayment() {
-            alert('Strides For Pi: Connecting to Wallet...');
-        }
+        function onIncompletePaymentFound(payment) { console.log(payment); }
     </script>
 </head>
-<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center border-t-8 border-purple-600">
-        <h1 class="text-4xl font-black text-slate-800 mb-2">Strides For Pi</h1>
-        <p class="text-purple-600 font-bold mb-8 italic">Life Growth Platform</p>
-        <div class="space-y-4">
-            <button onclick="handleLogin()" 
-                class="w-full bg-purple-600 text-white font-bold py-4 rounded-2xl border-4 border-[#22c55e]">
-                Login with Pi
-            </button>
-            <button onclick="startPayment()" 
-                class="w-full bg-slate-100 text-purple-700 font-bold py-4 rounded-2xl border-4 border-[#a855f7]">
-                Pay with Pi
-            </button>
-        </div>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-10 rounded-3xl shadow-xl text-center">
+        <h1 class="text-3xl font-bold mb-6 italic text-purple-700">Strides For Pi</h1>
+        <button onclick="handleLogin()" class="bg-purple-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-purple-700">
+            Login with Pi
+        </button>
     </div>
 </body>
 </html>
