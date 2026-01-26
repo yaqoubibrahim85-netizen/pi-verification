@@ -5,10 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Strides For Pi - Official</title>
     <link rel="icon" href="data:,">
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: { extend: { colors: { sky: '#0ea5e9', stone: '#78716c' } } }
+        }
+
+        // تهيئة اتصال Pi
+        const Pi = window.Pi;
+        Pi.init({ version: "2.0" });
+
+        async function handleLogin() {
+            try {
+                const scopes = ['payments', 'username'];
+                const auth = await Pi.authenticate(scopes, onIncompletePaymentFound);
+                alert('Welcome ' + auth.user.username + ' to Strides For Pi!');
+            } catch (err) {
+                alert('Auth Error: Please open inside Pi Browser');
+            }
+        }
+
+        function onIncompletePaymentFound(payment) {
+            console.log("Incomplete payment found", payment);
+        }
+
+        function startPayment() {
+            alert('Connecting to Pi Wallet for Strides For Pi...');
+            // هنا سنضع كود المعاملة المالية في الخطوة القادمة
         }
     </script>
 </head>
@@ -16,12 +40,13 @@
     <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center border-t-8 border-purple-600">
         <h1 class="text-4xl font-black text-slate-800 mb-2">Strides For Pi</h1>
         <p class="text-purple-600 font-bold mb-8 italic">Life Growth Platform</p>
+        
         <div class="space-y-4">
-            <button onclick="alert('Strides For Pi: Journey Started!')" 
+            <button onclick="handleLogin()" 
                 class="w-full bg-purple-600 text-white font-bold py-4 rounded-2xl border-4 border-[#22c55e]">
-                Start Your Journey
+                Login with Pi
             </button>
-            <button onclick="alert('Strides For Pi: Payment Bridge Active.')" 
+            <button onclick="startPayment()" 
                 class="w-full bg-slate-100 text-purple-700 font-bold py-4 rounded-2xl border-4 border-[#a855f7]">
                 Pay with Pi
             </button>
