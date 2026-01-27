@@ -74,8 +74,8 @@
 
 <script>
     const Pi = window.Pi;
-    Pi.init({ version: "2.0", sandbox: true });
-
+    Pi.init({ version: "2.0", sandbox: false});
+n
     async function handleLogin() {
         try {
             const auth = await Pi.authenticate(['username'], (p) => {});
@@ -98,7 +98,7 @@
 
     async function handlePayment() {
         try {
-            await Pi.createPayment({ amount: 1, memo: "Premium Access", metadata: {type: "all"} }, 
+            await Pi.createPayment({ amount: 0.1, memo: "Premium Access", metadata: {type: "all"} }, 
             { onReadyForServerApproval: (id) => {}, onReadyForServerCompletion: (id, txid) => { alert("Premium Unlocked!"); }, onCancel: (id) => {}, onError: (e) => {} });
         } catch (e) { alert("Payment Error"); }
     }
