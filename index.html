@@ -3,84 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pi Strides - Full Platform</title>
+    <title>Strides For Pi - Original Edition</title>
     <script src="https://sdk.minepi.com/pi-sdk.js"></script>
     <style>
         body { font-family: 'Segoe UI', sans-serif; background: #fdfbff; margin: 0; padding: 0; }
         .secure-container { max-width: 450px; margin: auto; min-height: 100vh; background: white; display: flex; flex-direction: column; }
         
-        /* Screens Management */
+        /* التحسينات البصرية الأصلية */
         #login-screen, #main-app, .sub-page { display: none; }
-        #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; text-align: center; }
+        #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; text-align: center; background: linear-gradient(135deg, #8a2be2, #4b0082); color: white; }
         
-        .app-header { background: #8a2be2; color: white; padding: 40px 20px; text-align: center; border-radius: 0 0 30px 30px; }
-        .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 25px; }
-        .card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; cursor: pointer; border: 1px solid #f0eaff; transition: 0.3s; }
+        .app-header { background: #8a2be2; color: white; padding: 30px 20px; text-align: center; border-radius: 0 0 30px 30px; box-shadow: 0 4px 15px rgba(138,43,226,0.2); }
+        
+        /* شبكة الأزرار الثمانية */
+        .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 25px; box-shadow: 0 6px 12px rgba(0,0,0,0.05); text-align: center; cursor: pointer; border: 1px solid #f0eaff; transition: 0.3s; }
         .card:hover { border-color: #8a2be2; transform: translateY(-3px); }
-        
-        /* Sub-pages Styling */
+        .card span { font-size: 2.2em; display: block; margin-bottom: 8px; }
+        .card b { color: #444; font-size: 0.9em; }
+
         .sub-page { padding: 25px; }
-        .sub-page h2 { color: #8a2be2; border-bottom: 2px solid #f0eaff; padding-bottom: 10px; }
-        .back-btn { background: #eee; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-bottom: 20px; }
+        .back-btn { background: #f0f0f0; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; margin-bottom: 20px; font-weight: bold; }
+        .btn-unlock { background: white; color: #8a2be2; padding: 18px 50px; border: none; border-radius: 15px; font-weight: bold; cursor: pointer; font-size: 1.1em; }
         
-        .btn-unlock { background: #8a2be2; color: white; padding: 18px 45px; border: none; border-radius: 15px; font-weight: bold; cursor: pointer; }
-        #user-info { color: #2ecc71; font-weight: bold; margin-bottom: 10px; }
-        .footer-secure { text-align: center; color: #ccc; font-size: 0.7em; padding: 20px; margin-top: auto; }
+        #user-info { color: #2ecc71; font-weight: bold; margin-bottom: 10px; font-size: 1.1em; }
+        .footer-secure { text-align: center; color: #ccc; font-size: 0.75em; padding: 20px; margin-top: auto; letter-spacing: 1px; }
     </style>
 </head>
 <body>
 
 <div class="secure-container">
     <div id="login-screen">
-        <h1 style="color: #8a2be2;">Pi Strides</h1>
-        <p>AI-Powered Life Growth Platform</p>
+        <h1 style="font-style: italic; font-size: 3em; margin: 0;">Strides</h1>
+        <p style="margin-bottom: 40px; opacity: 0.9;">FOR PI NETWORK</p>
         <button class="btn-unlock" onclick="handleLogin()">Unlock Platform</button>
     </div>
 
     <div id="main-app">
         <div class="app-header">
             <div id="user-info"></div>
-            <h2>Build Your Future</h2>
-            <p style="font-size: 0.8em; opacity: 0.9;">Choose your growth path</p>
+            <h2 style="margin:0;">Build Your Future</h2>
+            <p style="font-size: 0.8em; opacity: 0.9;">Growth • Wealth • Wellness</p>
         </div>
+
         <div class="feature-grid">
-            <div class="card" onclick="showPage('parenting-page')"><span>👶</span><br><b>Parenting</b></div>
-            <div class="card" onclick="showPage('careers-page')"><span>💼</span><br><b>Careers</b></div>
-            <div class="card" onclick="showPage('freelance-page')"><span>🌐</span><br><b>Freelance</b></div>
-            <div class="card" onclick="showPage('live-page')"><span>🎥</span><br><b>Live</b></div>
+            <div class="card" onclick="showPage('parenting')"><span>👶</span><b>Parenting</b></div>
+            <div class="card" onclick="showPage('careers')"><span>💼</span><b>Careers</b></div>
+            <div class="card" onclick="showPage('freelance')"><span>🌐</span><b>Freelance</b></div>
+            <div class="card" onclick="showPage('live')"><span>🎥</span><b>Live</b></div>
+            <div class="card" onclick="showPage('wellness')"><span>🧘</span><b>Wellness</b></div>
+            <div class="card" onclick="showPage('finance')"><span>💰</span><b>Finance</b></div>
+            <div class="card" onclick="showPage('ai-chat')"><span>🤖</span><b>AI Chat</b></div>
+            <div class="card" onclick="showPage('academy')"><span>🎓</span><b>Academy</b></div>
         </div>
+
+        <button style="width:85%; margin: 10px auto; display:block; padding:15px; border-radius:15px; border:2px solid #8a2be2; background:none; color:#8a2be2; font-weight:bold; cursor:pointer;" onclick="handlePayment()">Unlock Premium Advice (1 Pi)</button>
+        
         <div class="footer-secure">VERIFIED SECURE CONNECTION</div>
     </div>
 
-    <div id="parenting-page" class="sub-page">
-        <button class="back-btn" onclick="showMain()">← Back</button>
-        <h2>AI Parenting Guide</h2>
-        <p>Expert AI advice for modern parents...</p>
-        <div style="background: #f9f6ff; padding: 15px; border-radius: 15px;">
-            <li>Daily growth tips</li>
-            <li>AI behavior analysis</li>
-        </div>
-    </div>
-
-    <div id="careers-page" class="sub-page">
-        <button class="back-btn" onclick="showMain()">← Back</button>
-        <h2>Career Growth</h2>
-        <p>Strategies to advance in your professional life.</p>
-    </div>
-
-    <div id="freelance-page" class="sub-page">
-        <button class="back-btn" onclick="showMain()">← Back</button>
-        <h2>Freelance Hub</h2>
-        <p>Start your global journey today.</p>
-    </div>
-
-    <div id="live-page" class="sub-page">
-        <button class="back-btn" onclick="showMain()">← Back</button>
-        <h2>Live Stream</h2>
-        <div style="width: 100%; height: 200px; background: #000; color: white; display: flex; align-items: center; justify-content: center; border-radius: 15px;">
-            Live Stream Content Here
-        </div>
-    </div>
+    <div id="parenting" class="sub-page"> <button class="back-btn" onclick="showMain()">← Back</button> <h2>AI Parenting Guide</h2> <p>Expert advice for modern parents...</p> </div>
+    <div id="careers" class="sub-page"> <button class="back-btn" onclick="showMain()">← Back</button> <h2>Career Growth</h2> <p>Advanced professional strategies.</p> </div>
+    <div id="freelance" class="sub-page"> <button class="back-btn" onclick="showMain()">← Back</button> <h2>Freelance Hub</h2> <p>Start your global journey.</p> </div>
+    <div id="live" class="sub-page"> <button class="back-btn" onclick="showMain()">← Back</button> <h2>Live Streams</h2> <p>Watch interactive sessions.</p> </div>
+    <div id="wellness" class="sub-page"> <button class="back-btn" onclick="showMain()">← Back</button> <h2>Wellness Center</h2> <p>Health & Balance guides.</p> </div>
+    <div id="finance" class="sub-page"> <button class="back-btn" onclick="showMain()">← Back</button> <h2>Finance Management</h2> <p>Smart investment tips.</p> </div>
+    <div id="ai-chat" class="sub-page"> <button class="back-btn" onclick="showMain()">← Back</button> <h2>AI Assistant</h2> <p>Talk to our growth expert.</p> </div>
+    <div id="academy" class="sub-page"> <button class="back-btn" onclick="showMain()">← Back</button> <h2>Pi Academy</h2> <p>Learning resources for you.</p> </div>
 </div>
 
 <script>
@@ -93,18 +82,25 @@
             document.getElementById('login-screen').style.display = 'none';
             document.getElementById('main-app').style.display = 'block';
             document.getElementById('user-info').innerText = "Welcome, " + auth.user.username;
-        } catch (e) { alert("Use Pi Browser"); }
+        } catch (e) { alert("Please use Pi Browser"); }
     }
 
-    function showPage(pageId) {
+    function showPage(id) {
         document.getElementById('main-app').style.display = 'none';
         document.querySelectorAll('.sub-page').forEach(p => p.style.display = 'none');
-        document.getElementById(pageId).style.display = 'block';
+        document.getElementById(id).style.display = 'block';
     }
 
     function showMain() {
         document.querySelectorAll('.sub-page').forEach(p => p.style.display = 'none');
         document.getElementById('main-app').style.display = 'block';
+    }
+
+    async function handlePayment() {
+        try {
+            await Pi.createPayment({ amount: 1, memo: "Premium Access", metadata: {type: "all"} }, 
+            { onReadyForServerApproval: (id) => {}, onReadyForServerCompletion: (id, txid) => { alert("Premium Unlocked!"); }, onCancel: (id) => {}, onError: (e) => {} });
+        } catch (e) { alert("Payment Error"); }
     }
 </script>
 </body>
